@@ -13,6 +13,9 @@ This class is mainly responsible for scheduling the timers and introducing them 
 ## Dependency
 EpollTimer only requires Boost's intrusive container component. This is because the timer stores the scheduled objects in an intrusive container.
 
+## Building
+EpollTimer provides a config file package that can be used by downstream. Specify `CMAKE_INSTALL_PREFIX` to install the library in the desired directory. Tests can be compiled by setting the `ENABLE_TEST` option. Note that the UTs take some time to perform because of the random timers.
+
 ## Code Example
 ### Scheduling a Simple Timer
 ```cpp
