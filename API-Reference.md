@@ -17,7 +17,9 @@ void loopConsumeAll();
 * @brief Breaks the main loop.
 */
 void breakLoop();
-
+```
+### EpollTimerScheduler
+```cpp
 /**
  * @brief Schedules the desired timer safely with the given constraints.
  *
