@@ -85,3 +85,31 @@ Result schedule(const std::chrono::milliseconds& timeout, const Callback& callba
 				std::unique_ptr<TimerTaskPayload> payload = nullptr, std::int64_t backoff_timeout_in_ms = 0);
 ```
 ### TimerTaskProxy
+```cpp
+/**
+ * @brief Cancels the underlying task.
+ * @note Note that the cancellation is just a desire. The timer might have been already expired
+ * or canceled or deleted from the memory. However, in any case, calling this method is thread-safe.
+ * Moreover, once the timer is canceled the cancel callback can be executed randomly. So do not assume
+ * The cancel callback will be called immediately.
+ *
+ * @return Returns true if the cancellation is successful otherwise false. Cancelling already cancelled
+ * timers do not take any action and this method returns true.
+ */
+bool cancelTimer() noexcept;
+
+/**
+ * @brief Returns the payload data attached to the underlying timer task.
+ * @return A reference to the unique pointer of the attached payload data.
+ */
+std::unique_ptr<TimerTaskPayload>& getPayload()
+{
+	return m_payload;
+}
+
+/**
+ * @brief Returns the associated expiration time point.
+ * @return An optional value of time point.
+ */
+std::optional<std::chrono::steady_clock::time_point> getExpiration();
+```
