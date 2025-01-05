@@ -15,6 +15,13 @@ EpollTimer only requires Boost's intrusive container component. This is because 
 
 ## Building
 EpollTimer provides a config file package that can be used by downstream. Specify `CMAKE_INSTALL_PREFIX` to install the library in the desired directory. Tests can be compiled by setting the `ENABLE_TEST` option. Note that the UTs take some time to perform because of the random timers.
+```shell
+git clone git@github.com:SelcukAydi/epoll-timer.git
+cd epoll-timer
+mkdir build
+cmake -DCMAKE_INSTALL_PREFIX=<your-path-to-install> -ENABLE_TEST=ON|OFF ../
+make install
+```
 
 ## Code Example
 _More examples can be found in the test folder._
