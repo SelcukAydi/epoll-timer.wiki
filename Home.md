@@ -26,7 +26,7 @@ make install
 _More examples can be found in the test folder._
 ### Scheduling a Simple Timer
 ```cpp
-sia::epoll::timer::Callback callback_on_timer{
+auto callback_on_timer = 
     [](const std::shared_ptr<sia::epoll::timer::TimerTaskProxy>& task, sia::epoll::timer::Reason reason)
     {
         if (reason == sia::epoll::timer::Reason::kExpire)
@@ -37,7 +37,7 @@ sia::epoll::timer::Callback callback_on_timer{
         {
             std::cout << "Timer cancelled\n";
         }
-    }};
+    };
 
 sia::epoll::timer::EpollTimer timer;
 sia::epoll::timer::EpollTimerScheduler scheduler{timer};
