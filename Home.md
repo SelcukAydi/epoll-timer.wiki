@@ -22,8 +22,6 @@ mkdir build
 cmake -DCMAKE_INSTALL_PREFIX=<your-path-to-install> -ENABLE_TEST=ON|OFF ../
 make install
 ```
-## Using EpollTimer
-
 ## Code Example
 _More examples can be found in the test folder._
 ### Scheduling a Simple Timer
