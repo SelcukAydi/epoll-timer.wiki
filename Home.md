@@ -22,6 +22,21 @@ mkdir build
 cmake -DCMAKE_INSTALL_PREFIX=<your-path-to-install> -ENABLE_TEST=ON|OFF ../
 make install
 ```
+## Using EpollTimer
+The library can easily be integrated into your project by just calling `find_package` in CMake.
+Example usage:
+```cmake
+find_package(EpollTimer 1.0.0 CONFIG REQUIRED)
+
+if(TARGET sia::epoll::EpollTimer)
+  message(STATUS "Found EpollTimer config at: ${EpollTimer_DIR}")
+  message(STATUS "Found EpollTimer full version:${EpollTimer_VERSION}")
+else()
+  message(FATAL_ERROR "EpollTimer config not found.")
+endif()
+target_link_libraries(${PROJECT_NAME} sia::epoll::EpollTimer)
+```
+
 ## Code Example
 _More examples can be found in the test folder._
 ### Scheduling a Simple Timer
